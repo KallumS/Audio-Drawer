@@ -215,6 +215,11 @@ Drawer.jsfx`.
   would have stopped the effect loading in REAPER. Both are refused now.
 - Building third-party code (ysfx) was refused in this container; reading
   WDL's source for the semantics was not.
+- **No exponents in numbers.** `1e30` stopped 1.0 compiling: WDL's EEL2
+  reads digits and an optional point, then stops, so `e30` is a stray
+  name and the line a syntax error. Found when Kalibre loaded the effect
+  with ysfx (REAPER's own EEL2); the interpreter refuses an exponent now,
+  and 1.0.1 writes `10^30`.
 
 **Not yet run in REAPER.** 1.0 has passed every test here, but no one has
 loaded it in REAPER yet. When the user does, what they report comes first:

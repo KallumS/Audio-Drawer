@@ -43,7 +43,7 @@ class EelError(Exception):
 TOKEN_RE = re.compile(r"""
     (?P<ws>\s+|//[^\n]*|/\*.*?\*/)
   | (?P<hex>0x[0-9A-Fa-f]+)
-  | (?P<num>(\d+\.?\d*|\.\d+)([eE][-+]?\d+)?)
+  | (?P<num>(\d+\.?\d*|\.\d+)(?![eE][-+]?\d))
   | (?P<dollar>\$(pi|e|phi|x[0-9A-Fa-f]+|'[^']'))
   | (?P<char>'[^'\n]{1,4}')
   | (?P<str>"(\\.|[^"\\])*")

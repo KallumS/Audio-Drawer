@@ -136,9 +136,11 @@ written for them: `tools/test.sh` (Python 3 with numpy and Pillow), about
 
 ## Status
 
-Version 1.0. It has passed about 880 checks outside REAPER, but has not yet
+Version 1.0.1. It has passed about 880 checks outside REAPER, but has not yet
 been run inside REAPER: if anything doesn't load or behave as described
-here, that is the first thing to fix.
+here, that is the first thing to fix. 1.0 didn't load at all: one number
+was written in a way REAPER's compiler doesn't read (found when Kalibre
+loaded it, December 2); 1.0.1 fixes it.
 
 ## Licence
 

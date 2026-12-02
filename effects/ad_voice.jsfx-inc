@@ -39,7 +39,7 @@ function voice_on(note, vel, chan) local(v, best, e, oldest)
   );
   best < 0 ? (
     // all busy: take the one started longest ago
-    v = 0; oldest = 1e30;
+    v = 0; oldest = 10^30;
     while (v < NV) (
       e = VOX + 16 * v;
       e[V_AGE] < oldest ? ( oldest = e[V_AGE]; best = v; );
