@@ -27,6 +27,8 @@ When in doubt, do what Good Idea does.
 | `tools/test.sh` | Every suite. |
 | `tools/bite.sh` | Breaks the code on purpose in a copy and runs a suite: proves a test bites. |
 | `tools/shot.py` | Screenshots (the README's are made by it, at 200%). |
+| `tools/backup.py` | The chat, from the session's transcript, as an `.odt` in `docs/` (as Good Idea keeps `Good Idea backup 041026.odt`): the user's messages and Claude's replies only. |
+| `docs/Audio Drawer backup 021226.odt` | The first session's chat. |
 | `docs/decisions/` | Why things are the way they are. |
 | `docs/sessions/` | What happened in a session. |
 | `docs/HANDOVER.md` | The prompt to start a fresh session with. |
@@ -213,6 +215,11 @@ Drawer.jsfx`.
   would have stopped the effect loading in REAPER. Both are refused now.
 - Building third-party code (ysfx) was refused in this container; reading
   WDL's source for the semantics was not.
+
+**Not yet run in REAPER.** 1.0 has passed every test here, but no one has
+loaded it in REAPER yet. When the user does, what they report comes first:
+REAPER's compiler, LICE's drawing and the audio thread are only checked
+there.
 
 **Left open** (none asked for yet): layers; a pitch-preserving time
 stretch (Stretch changes pitch, as a tape would); stereo; per-voice

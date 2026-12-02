@@ -13,8 +13,12 @@ the track, and played from MIDI as a cycle (an oscillator) or a sample.
 I'm a musician, not a programmer, so please explain everything in musical
 terms (what I'll hear, which notes), with numbers you've measured.
 
-Where we are: **version 1.0**, published in `index.xml`. It follows the
-house style of my Good Idea repo (KallumS/Good-Idea) and Apple's HIG.
+Where we are: **version 1.0**, published in `index.xml` (on the branch
+`ccr-b3194c5b-duj9aq` until I merge it). It follows the house style of my
+Good Idea repo (KallumS/Good-Idea) and Apple's HIG. It has passed every
+test outside REAPER but has **not been run in REAPER yet** - if I report
+what happens when I load it, start there. The first session's chat is in
+`docs/Audio Drawer backup 021226.odt`.
 
 Before you change anything, please:
 
@@ -24,6 +28,9 @@ Before you change anything, please:
    `docs/sessions/`.
 3. Run `tools/test.sh` (Python 3 with numpy and Pillow) and confirm
    everything passes.
+
+At the end of a session, back up the chat with `tools/backup.py` (a new
+dated `.odt` in `docs/`) and update this prompt.
 
 How I like the work done: every change is a release - tests for what the
 change promises, each proved to bite with `tools/bite.sh`, then the version

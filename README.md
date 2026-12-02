@@ -134,6 +134,12 @@ The tests run the real effect outside REAPER, in a small EEL2 interpreter
 written for them: `tools/test.sh` (Python 3 with numpy and Pillow), about
 880 checks.
 
+## Status
+
+Version 1.0. It has passed about 880 checks outside REAPER, but has not yet
+been run inside REAPER: if anything doesn't load or behave as described
+here, that is the first thing to fix.
+
 ## Licence
 
 GPL 3.0, as Good Idea.
