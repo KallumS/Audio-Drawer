@@ -1,0 +1,34 @@
+# Starting a fresh session
+
+Paste the prompt below into a new Claude Code session on this repository.
+It is kept here so it survives the session that wrote it; update it at the
+end of each session.
+
+---
+
+I'm continuing work on **Audio Drawer**, my JSFX for REAPER that lets you
+draw sound: a waveform edited with Photoshop-style tools, started from a
+calculated library or from audio dropped on the window or captured from
+the track, and played from MIDI as a cycle (an oscillator) or a sample.
+I'm a musician, not a programmer, so please explain everything in musical
+terms (what I'll hear, which notes), with numbers you've measured.
+
+Where we are: **version 1.0**, published in `index.xml`. It follows the
+house style of my Good Idea repo (KallumS/Good-Idea) and Apple's HIG.
+
+Before you change anything, please:
+
+1. Read `CLAUDE.md` all the way through - especially "EEL2, as REAPER
+   reads it" and "What has been learned".
+2. Skim `docs/decisions/README.md` and the latest session log in
+   `docs/sessions/`.
+3. Run `tools/test.sh` (Python 3 with numpy and Pillow) and confirm
+   everything passes.
+
+How I like the work done: every change is a release - tests for what the
+change promises, each proved to bite with `tools/bite.sh`, then the version
+in `Audio Drawer.jsfx`, a decision record, CLAUDE.md, the README and the
+session log, a commit, a new `<version>` in `index.xml` pinned to that
+commit with a changelog in my words, and a push. Don't open a pull request
+unless I ask. Settle what a sensible default can settle and tell me; ask
+me only what is mine to decide.
