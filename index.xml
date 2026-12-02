@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ReaPack index for Audio Drawer.
+
+  Add this repository in REAPER with Extensions > ReaPack > Import repositories,
+  pasting the raw URL of this file on the default branch:
+
+    https://raw.githubusercontent.com/KallumS/Audio-Drawer/main/index.xml
+
+  That URL only resolves once this file is on the default branch.
+
+  Each <source> is pinned to a commit rather than a branch, so an installed
+  version is the exact set of files that was tested and cannot change
+  underneath anyone. Publishing a new version means adding a <version> block
+  with a fresh commit hash - never editing an existing one.
+
+  The four files are one package and install into one folder, because the
+  effect imports the other three from beside itself.
+
+  ReaPack keys an installed package by its NAME, so renaming the effect is
+  not an upgrade. Rename sparingly.
+-->
+<index version="1" name="Audio Drawer">
+  <category name="Synthesis">
+
+    <reapack name="Audio Drawer.jsfx" type="effect" desc="Audio Drawer">
+      <version name="1.0" author="kallums" time="2026-12-02T18:00:00Z">
+        <changelog><![CDATA[First release. Draw a sound: a waveform you paint, erase, smudge, stretch, squeeze, flip and copy with tools like Photoshop's (Move, Select with handles to stretch it or make it louder, Pencil, Brush, Line, Eraser, Smooth, Sharpen, Smudge, Louder, Quieter, Clone, Hand, Zoom - with Photoshop's keys), and its Edit, Transform and Filter menus. Start from a blank canvas, from 16 shapes and 10 sounds in the library (calculated, not recorded), from an audio file dropped on the window, or from audio captured as the track plays. Play it from MIDI as a cycle - an oscillator in tune at every note, clean up to the top of the keyboard - or as a sample at its own pitch on its root note, with eight notes at once, the sustain pedal, attack and release. Every change is heard as you draw. Insert it in the project as an audio item; keep your own waves in the library. Needs REAPER 7.]]></changelog>
+        <source main="main" file="Audio Drawer.jsfx">https://raw.githubusercontent.com/KallumS/Audio-Drawer/14ef8c633e80f07d38d58235b1e6e519038003b1/effects/Audio%20Drawer.jsfx</source>
+        <source file="ad_wave.jsfx-inc">https://raw.githubusercontent.com/KallumS/Audio-Drawer/14ef8c633e80f07d38d58235b1e6e519038003b1/effects/ad_wave.jsfx-inc</source>
+        <source file="ad_voice.jsfx-inc">https://raw.githubusercontent.com/KallumS/Audio-Drawer/14ef8c633e80f07d38d58235b1e6e519038003b1/effects/ad_voice.jsfx-inc</source>
+        <source file="ad_ui.jsfx-inc">https://raw.githubusercontent.com/KallumS/Audio-Drawer/14ef8c633e80f07d38d58235b1e6e519038003b1/effects/ad_ui.jsfx-inc</source>
+      </version>
+    </reapack>
+
+  </category>
+</index>
