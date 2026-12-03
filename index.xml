@@ -38,6 +38,13 @@
         <source file="ad_voice.jsfx-inc">https://raw.githubusercontent.com/KallumS/Audio-Drawer/ef7bb9b2c37a1901e0067941761234e523c2f476/effects/ad_voice.jsfx-inc</source>
         <source file="ad_ui.jsfx-inc">https://raw.githubusercontent.com/KallumS/Audio-Drawer/ef7bb9b2c37a1901e0067941761234e523c2f476/effects/ad_ui.jsfx-inc</source>
       </version>
+      <version name="1.0.2" author="kallums" time="2026-12-03T13:00:00Z">
+        <changelog><![CDATA[Changed: Volume starts at -10 dB. A drawn wave is full height, so at 0 dB a single note was as loud as it can be and a mix clipped easily. Projects that already saved a Volume keep it.]]></changelog>
+        <source main="main" file="Audio Drawer.jsfx">https://raw.githubusercontent.com/KallumS/Audio-Drawer/7f99227ea910bc411026aff978305b9b948a6816/effects/Audio%20Drawer.jsfx</source>
+        <source file="ad_wave.jsfx-inc">https://raw.githubusercontent.com/KallumS/Audio-Drawer/7f99227ea910bc411026aff978305b9b948a6816/effects/ad_wave.jsfx-inc</source>
+        <source file="ad_voice.jsfx-inc">https://raw.githubusercontent.com/KallumS/Audio-Drawer/7f99227ea910bc411026aff978305b9b948a6816/effects/ad_voice.jsfx-inc</source>
+        <source file="ad_ui.jsfx-inc">https://raw.githubusercontent.com/KallumS/Audio-Drawer/7f99227ea910bc411026aff978305b9b948a6816/effects/ad_ui.jsfx-inc</source>
+      </version>
     </reapack>
 
   </category>
