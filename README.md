@@ -23,8 +23,10 @@ is held.
   note that plays it as drawn), faster and higher above it, slower and
   lower below. **Loop** plays it round while the note is held.
 
-Eight notes at once, with the sustain pedal. **Volume**, **Attack** and
-**Release** are REAPER sliders too, so they can be automated. MIDI and the
+Eight notes at once, with the sustain pedal. **Volume** starts at -10 dB
+(a drawn wave is full height, so at 0 dB one note alone fills the meter).
+**Volume**, **Attack** and **Release** are REAPER sliders too, so they can
+be automated. MIDI and the
 track's audio pass through.
 
 ## The tools

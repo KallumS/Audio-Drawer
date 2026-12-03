@@ -14,8 +14,12 @@ from check import call, wave, set_wave
 SR = 48000
 
 
-def fresh():
+def fresh(volume=0.0):
+    """The effect, its Volume at 0 dB unless asked, so levels are as drawn
+    (it starts at -10 dB: checked below)."""
     fx = C.load(srate=SR)
+    if volume is not None:
+        fx.vm["slider1"] = volume
     return fx, fx.vm
 
 
@@ -41,6 +45,15 @@ def pitch(x, sr=SR):
     spec = np.abs(np.fft.rfft(w, 8 * len(x)))
     return np.argmax(spec) * sr / (8 * len(x))
 
+
+# --------------------------------------------------------------------------
+# It starts at -10 dB: a drawn cycle is full height, and at 0 dB one note
+# alone was too loud in a mix (Kalibre's UAT, 3 December)
+
+fx, vm = fresh(volume=None)
+C.near(vm["slider1"], -10, 1e-9, "Volume starts at -10 dB")
+out = play(fx, 9600, [(0, 0x90, 69, 127)])
+C.near(np.max(np.abs(out[2400:])), 10 ** (-10 / 20), 0.02, "a full-height cycle at full velocity peaks at -10 dB")
 
 # --------------------------------------------------------------------------
 # A cycle plays at the note's pitch

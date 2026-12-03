@@ -220,6 +220,9 @@ Drawer.jsfx`.
   name and the line a syntax error. Found when Kalibre loaded the effect
   with ysfx (REAPER's own EEL2); the interpreter refuses an exponent now,
   and 1.0.1 writes `10^30`.
+- **A drawn wave is full height.** At Volume 0 dB one note alone was
+  about -5 dBFS RMS, too loud in Kalibre's UAT mix; 1.0.2 starts at
+  -10 dB. Tests that measure levels as drawn set 0 dB themselves.
 
 **Not yet run in REAPER.** 1.0 has passed every test here, but no one has
 loaded it in REAPER yet. When the user does, what they report comes first:
