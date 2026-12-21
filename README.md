@@ -146,4 +146,4 @@ loaded it, December 2); 1.0.1 fixes it.
 
 ## Licence
 
-AGPL 3.0, as Good Idea.
+GPL 3.0, as Good Idea and Kalibre.
