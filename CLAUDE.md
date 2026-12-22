@@ -177,7 +177,7 @@ AUDIO_DRAWER_SAY=1 python3 tests/test_wave.py    # passing checks too
 | --- | --- |
 | `test_wave.py` | Every edit, brush and length-changing edit by what it promises; the history (names, undo, redo, the ring with full-length sounds, 64 short steps); all 26 library entries (full height, cycle or sample, length, the same every time; the kick's falling pitch, the pluck's A3, the bell's A4); thumbnails; peaks against brute force (a peak in each block); mipmaps (nothing above each level's harmonic, the harmonic kept, no DC, the guard sample, REAPER's permute order); which level a note gets. |
 | `test_voice.py` | Pitch of a cycle at A4, A2, middle C and drawn at 300 samples; no aliasing from a saw at C8; a sample exactly as drawn on its root, twice as fast an octave up, the pluck in tune, a 24 kHz sample in tune; Loop; attack, release, velocity, volume; eight voices, the oldest stolen; the sustain pedal; channels; All Notes Off; MIDI and audio through; Play and Stop; capture (waits, records, stops, recording counts); what a project keeps, @init again, nonsense clamped. |
-| `test_ui.py` | Apple's HIG on every state (colours from the scheme, text 7:1 from the pixels under it, nothing off the window, controls 28 tall, none overlapping, labels fitting, ink bars) at 100-200% and in small windows; every tool on the canvas; undo keys; the handles; Move; Hand, Zoom, the wheel; Esc; every tool key and group; every shortcut; Esc's order; Tab round every control, the ring, Return, Space, arrows; text size keys; every menu item doing what it says; Insert in Project (cycle, sample, master); capture; the library (every entry, Mine, full, remove); drag and drop (stereo, missing, not audio, too long); the bar over the canvas; Mac and Windows wording. |
+| `test_ui.py` | Apple's HIG on every state (colours from the scheme, text 7:1 from the pixels under it, nothing off the window, controls 28 tall, none overlapping, labels fitting) at 100-200% and in small windows; every tool on the canvas; undo keys; the handles; Move; Hand, Zoom, the wheel; Esc; every tool key and group; every shortcut; Esc's order; Tab round every control, the ring, Return, Space, arrows; text size keys; every menu item doing what it says; Insert in Project (cycle, sample, master); capture; the library (every entry, Mine, full, remove); drag and drop (stereo, missing, not audio, too long); the bar over the canvas; Mac and Windows wording. |
 
 **Prove a test bites** (`tools/bite.sh "what" test_x.py "r(path, old,
 new)"`): a sabotage must change behaviour; a MISSED is a gap or a dead
@@ -234,3 +234,14 @@ stretch (Stretch changes pitch, as a tape would); stereo; per-voice
 filters; saving to a file (a JSFX cannot write one; Insert in Project and
 REAPER's render do it); editing the root note by ear (an automatic pitch
 detection for imported audio); keeping long samples in Mine.
+
+## Themes and fades
+
+The window is drawn in one of eleven themes, chosen in View → Theme (0008),
+and what a click changes fades. The `kt_…` functions hold both. Colours stay
+written in the house scheme and are turned as they're set, so **every new
+`gfx_set` or `gfx_r = …` goes through the function that ends with
+`kt_turn()`**. `kt_begin()` starts a frame and `kt_end()` ends it; images 126
+and 127 are theirs. New sliders go after Theme and Fades. `kt_host` set by the
+host (Kalibre) means it does both itself. The code is the same in the whole
+family: change it everywhere or nowhere.

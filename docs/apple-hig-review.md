@@ -18,7 +18,7 @@ small windows at 100% and 200%).
 | **Typography: default size** | 13 points. |
 | **Accessibility: control size and spacing** | Every control 28 points tall, 12 apart (a segmented pair, Cycle and Sample, sits 2 apart, as Apple draws one). A button is never narrower than its label. |
 | **Accessibility: the keyboard alone** | Tab and Shift+Tab move round every control in the order drawn; Return or Space presses the one with the focus; Left and Right move a slider. The focus ring is the near-white `#F2F4F7`, not the yellow: yellow means *on*. Every tool, edit and command also has a key. |
-| **Accessibility, Color: more than colour alone** | A chosen button is yellow *and* has an ink bar under its label. A loaded library entry has a yellow edge and a yellow thumbnail. |
+| **Accessibility, Color: more than colour alone** | A chosen button is told by its yellow (the bar under its label went on 2026-12-22, by choice, 0008). A loaded library entry has a yellow edge and a yellow thumbnail. |
 | **Layout: nothing important at the bottom** | The message sits at the top, under the menu bar; the status line under the canvas only repeats what the pointer is over. |
 | **Layout: adapting to the window** | Rows of buttons wrap. Below a width the canvas runs across the top and the tools and library sit under it, each scrolling; below another the library goes. Nothing runs off the window at 100% or 200% (the test fails if it does). |
 | **Accessibility: avoid time-boxed elements** | A message stays until **Dismiss**, or a newer one. |

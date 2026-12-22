@@ -37,6 +37,7 @@ def fresh(w=1040, h=680, mac=False):
     fx = C.load(host={"files": files, "track": 3})
     g = fx.gfx
     g.w, g.h = w, h
+    fx.vm["slider6"] = 1     # the fades have a suite of their own (test_look.py)
     g.frame(mouse=(0, 0), cap=0)
     return fx, fx.vm, g
 
@@ -114,15 +115,15 @@ def hig(fx, what):
             if not inside:
                 narrow.append(c["id"])
     C.ok(not narrow, f"{what}: every button wide enough for its label {narrow[:5]}")
-    # a chosen button carries an ink bar under its label, not colour alone
-    nobar = []
+    # no line under a chosen button: the accent says it
+    lined = []
     for c in cs:
         if c["kind"] == 2 and c["id"] < 400:
             bars = [op for op in g.ops if op[0] == "rect" and op[-1][:3] == (0x14, 0x17, 0x1C) and op[5]
                     and c["x"] <= op[1] and op[1] + op[3] <= c["x"] + c["w"] and c["y"] + c["h"] / 2 < op[2] < c["y"] + c["h"]]
-            if not bars:
-                nobar.append(c["id"])
-    C.ok(not nobar, f"{what}: every chosen button has its ink bar {nobar[:5]}")
+            if bars:
+                lined.append(c["id"])
+    C.ok(not lined, f"{what}: no line under a chosen button {lined[:5]}")
 
 
 # --------------------------------------------------------------------------
@@ -514,7 +515,7 @@ for title in ("File", "Edit", "Transform", "Filter", "View"):
     shown[title] = menu_items(g.menus[0][0])
     g.menu_answer = None
 C.ok(all("Undo" not in lab or greyed for n, lab, greyed, _ in shown["Edit"]), "Undo is greyed with nothing to undo")
-C.ok([lab for n, lab, gr, ch in shown["View"] if ch] == ["100%"], "View: the text size in use is ticked")
+C.ok([lab for n, lab, gr, ch in shown["View"] if ch] == ["100%", "Midnight Yellow"], "View: the text size and the theme in use are ticked (Fades isn’t: it’s off in this suite)")
 C.ok(any(lab == "Paste" and gr for n, lab, gr, ch in shown["Edit"]), "Paste is greyed with nothing copied")
 
 
