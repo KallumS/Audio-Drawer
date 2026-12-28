@@ -237,7 +237,7 @@ detection for imported audio); keeping long samples in Mine.
 
 ## Themes and fades
 
-The window is drawn in one of eleven themes, chosen in View → Theme (0008),
+The window is drawn in one of twenty-one themes, chosen in View → Theme (0008),
 and what a click changes fades. The `kt_…` functions hold both. Colours stay
 written in the house scheme and are turned as they're set, so **every new
 `gfx_set` or `gfx_r = …` goes through the function that ends with
