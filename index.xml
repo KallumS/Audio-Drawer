@@ -59,6 +59,13 @@
         <source file="ad_voice.jsfx-inc">https://raw.githubusercontent.com/KallumS/Audio-Drawer/8c8c7adf6a4c4469a651333e6d3893cc2681df19/effects/ad_voice.jsfx-inc</source>
         <source file="ad_ui.jsfx-inc">https://raw.githubusercontent.com/KallumS/Audio-Drawer/8c8c7adf6a4c4469a651333e6d3893cc2681df19/effects/ad_ui.jsfx-inc</source>
       </version>
+      <version name="1.3" author="kallums" time="2026-12-28T19:32:25Z">
+        <changelog><![CDATA[Twenty themes to choose from now: Porcelain is gone. Whichever other theme you use stays as it is.]]></changelog>
+        <source main="main" file="Audio Drawer.jsfx">https://raw.githubusercontent.com/KallumS/Audio-Drawer/39871839634081f1be453d2de0070387df39e7cd/effects/Audio%20Drawer.jsfx</source>
+        <source file="ad_wave.jsfx-inc">https://raw.githubusercontent.com/KallumS/Audio-Drawer/39871839634081f1be453d2de0070387df39e7cd/effects/ad_wave.jsfx-inc</source>
+        <source file="ad_voice.jsfx-inc">https://raw.githubusercontent.com/KallumS/Audio-Drawer/39871839634081f1be453d2de0070387df39e7cd/effects/ad_voice.jsfx-inc</source>
+        <source file="ad_ui.jsfx-inc">https://raw.githubusercontent.com/KallumS/Audio-Drawer/39871839634081f1be453d2de0070387df39e7cd/effects/ad_ui.jsfx-inc</source>
+      </version>
     </reapack>
 
   </category>
