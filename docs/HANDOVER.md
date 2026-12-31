@@ -13,8 +13,9 @@ the track, and played from MIDI as a cycle (an oscillator) or a sample.
 I'm a musician, not a programmer, so please explain everything in musical
 terms (what I'll hear, which notes), with numbers you've measured.
 
-Where we are: **version 1.3**, published in `index.xml` (on the branch
-`ccr-b3194c5b-duj9aq`, which is the repository's main one). Kalibre's themes and what a click changes fading came in 1.1 (22 December 2026), and its twenty themes in 1.3 (28 December). It follows the house style of my
+Where we are: **version 1.3.1**, published in `index.xml` on two
+branches: `ccr-b3194c5b-duj9aq`, the repository's default, and `main`, the
+one the README's install address uses. Every release is pushed to both. Kalibre's themes and what a click changes fading came in 1.1 (22 December 2026), and its twenty themes in 1.3 (28 December). 1.3.1 (31 December) plays each note at its exact moment, keeps the sustain pedal to its own channel, and stays in tune when the sample rate changes. It follows the house style of my
 Good Idea repo (KallumS/Good-Idea) and Apple's HIG. It has passed every
 test outside REAPER but has **not been run in REAPER yet** - if I report
 what happens when I load it, start there. The first session's chat is in

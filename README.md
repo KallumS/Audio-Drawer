@@ -146,12 +146,13 @@ written for them: `tools/test.sh` (Python 3 with numpy and Pillow), about
 
 ## Status
 
-Version 1.3. It has passed about 880 checks outside REAPER, but has not yet
+Version 1.3.1. It has passed about 1,020 checks outside REAPER, but has not yet
 been run inside REAPER: if anything doesn't load or behave as described
 here, that is the first thing to fix. 1.0 didn't load at all: one number
 was written in a way REAPER's compiler doesn't read (found when Kalibre
 loaded it, December 2); 1.0.1 fixed it. 1.0.2 starts at −10 dB.
 Kalibre's themes and what a click changes fading came in 1.1 (22 December 2026), and its twenty themes in 1.3 (28 December).
+1.3.1 (31 December) plays each note at its exact moment, keeps the sustain pedal to its own channel, and stays in tune when the sample rate changes.
 
 ## Licence
 

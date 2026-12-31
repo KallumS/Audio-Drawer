@@ -195,7 +195,9 @@ As Good Idea: `index.xml` pins every file to a commit. A release is: tests
 pass, sabotages bite, bump `version:` in `Audio Drawer.jsfx`, a decision
 record where a choice was made, this file, the README, the day's session
 log; commit the code; add a `<version>` pinned to that commit with a
-changelog in the musician's words; commit; push. Never edit a published
+changelog in the musician's words; commit; push to both branches,
+`ccr-b3194c5b-duj9aq` (the default) and `main` (the README's install
+address), or some musicians won't see it. Never edit a published
 `<version>`. ReaPack keys the package by its name: do not rename `Audio
 Drawer.jsfx`.
 
