@@ -19,3 +19,4 @@ the standing rules; this holds the decisions behind them.
 | [0006](0006-the-wave-in-the-accent.md) | The wave takes the accent; the selection and the playhead take the near-white |
 | [0007](0007-apples-hig-in-a-jsfx-window.md) | Apple's HIG and writing guidelines, in a window JSFX draws itself |
 | [0008](0008-the-window-in-eleven-themes.md) | The window in eleven themes, what changes fades, and no bar under a chosen button |
+| [0009](0009-midi-plays-at-its-own-sample.md) | MIDI plays at its own sample, and the pedal keeps to its channel |

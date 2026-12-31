@@ -30,7 +30,7 @@ def play(fx, n, midi=(), inputs=None, block=256):
     midi = list(midi)
     while pos < n:
         b = min(block, n - pos)
-        ev = [(0, m1, m2, m3) for (t, m1, m2, m3) in midi if pos <= t < pos + b]
+        ev = [(t - pos, m1, m2, m3) for (t, m1, m2, m3) in midi if pos <= t < pos + b]
         ins = None
         if inputs is not None:
             ins = (inputs[0][pos:pos + b], inputs[1][pos:pos + b])
@@ -181,12 +181,100 @@ play(fx, 512, [(0, 0x90, 60, 100), (0, 0x91, 64, 100)])
 play(fx, 512, [(0, 0x81, 60, 0)])
 C.eq(int(vm["voices_on"]), 2, "A note off on another channel leaves the note on")
 play(fx, 4800, [(0, 0xB0, 123, 0)])
-C.eq(int(vm["voices_on"]), 0, "All Notes Off")
+C.eq(int(vm["voices_on"]), 1, "All Notes Off ends its own channel's notes")
+play(fx, 4800, [(0, 0xB1, 123, 0)])
+C.eq(int(vm["voices_on"]), 0, "and the other's on the other")
 
 fx, vm = fresh()
 fx.midi_out = []
 play(fx, 256, [(0, 0x90, 60, 100), (0, 0xB0, 1, 64), (0, 0xE0, 0, 64)])
 C.eq(len(fx.midi_out), 3, "MIDI passes through to the next FX")
+
+# --------------------------------------------------------------------------
+# Each event plays at its own sample, whatever the buffer size
+
+fx, vm = fresh()
+set_wave(fx, [0.5] * 4000, 1)       # heard from its first sample
+vm["slider2"] = 0
+out = play(fx, 1024, [(192, 0x90, 60, 127)])
+C.eq(int(np.nonzero(out)[0][0]), 192, "A note at sample 192 of the block sounds from sample 192")
+
+show = [(5, 0x90, 60, 100), (5, 0x91, 67, 90), (64, 0x90, 72, 127), (192, 0x80, 72, 0),   # a short note
+        (300, 0xB0, 64, 127), (310, 0x80, 60, 0), (700, 0xB0, 64, 0), (700, 0x90, 60, 80),   # the pedal
+        (900, 0x90, 64, 100), (900, 0x80, 64, 0), (1300, 0xB1, 123, 0), (1500, 0xB0, 120, 0)]
+takes = {}
+for block in (1, 64, 256, 1024):
+    fx, vm = fresh()
+    vm["slider3"] = 5
+    takes[block] = play(fx, 2048, show, block=block)
+for block in (64, 256, 1024):
+    C.ok(np.array_equal(takes[block], takes[1]), f"The same performance is the same sound in blocks of {block}")
+fx, vm = fresh()
+C.ok(np.max(np.abs(play(fx, 1024, [(64, 0x90, 69, 100), (192, 0x80, 69, 0)], block=1024))) > 0.5,
+     "A note that starts and ends in one block is heard")
+
+fx, vm = fresh()
+fx.midi_out = []
+ev = [(3, 0x90, 60, 100), (3, 0xE0, 0, 64), (90, 0x80, 60, 0), (200, 0xB0, 1, 5)]
+fx.block(256, midi=ev)
+C.eq([tuple(e) for e in fx.midi_out], ev, "MIDI passes through in its order, at its own times")
+
+fx, vm = fresh()
+vm["slider3"] = 1
+n_ev = 3 * int(vm["MQMAX"])
+fx.midi_out = []
+play(fx, 256, [(0, 0x90, 60, 100), (0, 0x90, 72, 100)] + [(10, 0xB0, 64, 127 * (k % 2)) for k in range(n_ev + 1)] + [(20, 0x80, 60, 0)])
+play(fx, 600)
+C.eq(int(vm["voices_on"]), 1, "Far more events than a block keeps: none is lost, the first note on nor the last note off")
+C.eq(len(fx.midi_out), n_ev + 4, "and all are passed on")
+
+fx, vm = fresh()
+fx.block(64, midi=[(100, 0x90, 60, 100)])
+fx.block(64)
+C.eq(int(vm["voices_on"]), 1, "An event timed past the block's end plays in the next")
+
+# --------------------------------------------------------------------------
+# The pedal and All Notes Off belong to their own channel
+
+fx, vm = fresh()
+vm["slider3"] = 1
+play(fx, 512, [(0, 0xB0, 64, 127), (0, 0x91, 69, 100), (100, 0x81, 69, 0)])
+play(fx, 600)
+C.eq(int(vm["voices_on"]), 0, "The pedal on channel 1 doesn't hold channel 2's notes")
+play(fx, 512, [(0, 0xB1, 64, 127), (0, 0x90, 60, 100), (0, 0x91, 69, 100), (50, 0x80, 60, 0), (50, 0x81, 69, 0)])
+play(fx, 600)
+C.eq(int(vm["voices_on"]), 2, "both down: each holds its own")
+play(fx, 600, [(0, 0xB0, 64, 0)])
+C.eq(int(vm["voices_on"]), 1, "channel 1's coming up leaves channel 2's note held")
+play(fx, 600, [(0, 0xB1, 64, 0)])
+C.eq(int(vm["voices_on"]), 0, "channel 2's lets it go")
+for cc in (120, 123):
+    fx, vm = fresh()
+    vm["slider3"] = 1
+    play(fx, 600, [(0, 0x90, 60, 100), (0, 0x91, 69, 100), (100, 0xB0, cc, 0)])
+    C.eq(int(vm["voices_on"]), 1, f"CC {cc} on channel 1 leaves channel 2's note playing")
+    vm["aud_stop"] = 1
+    play(fx, 600)
+    C.eq(int(vm["voices_on"]), 0, "the window's Stop ends every channel's")
+    vm["aud_req"] = 1
+    play(fx, 256)
+    play(fx, 600, [(0, 0xB0, cc, 0)])
+    C.eq(int(vm["voices_on"]), 0, f"CC {cc} ends the window's Play, as REAPER's stop always has")
+
+# --------------------------------------------------------------------------
+# The sample rate changes with no @init: a held note keeps its pitch
+
+for lib, note, hz, what in ((0, 69, 440, "cycle"), (19, 69, 440, "sample")):
+    fx, vm = fresh()
+    call(fx, "lib_load", lib)
+    call(fx, "mips_build")
+    play(fx, 1024, [(0, 0x90, note, 127)])
+    vm["srate"] = 96000.0
+    out = play(fx, 9600)
+    C.near(pitch(out[1000:], 96000), hz, 6, f"48 to 96 kHz under a held note: the {what} keeps its pitch")
+    if not lib:
+        mip = vm.mem[int(vm["VOX"]) + 16 * int(vm["last_voice"]) + 8]
+        C.eq(mip, call(fx, "mip_level", 440.0), "and has the harmonics the new rate allows")
 
 # input passes through
 fx, vm = fresh()
