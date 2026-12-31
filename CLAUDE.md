@@ -25,6 +25,7 @@ When in doubt, do what Good Idea does.
 | `tests/gfx_mock.py` | `@gfx` drawn into a Pillow image; mouse, keys, drops and menus driven by the tests. |
 | `tests/check.py` | `ok`, `eq`, `near`, `done`; `load`, `wave`, `set_wave`, `call` (any script function by name). |
 | `tools/test.sh` | Every suite. |
+| `tools/check_install.py` | After a release: fetches the README's ReaPack address and compares every file with the commit's. Needs the network, so not in `test.sh`. |
 | `tools/bite.sh` | Breaks the code on purpose in a copy and runs a suite: proves a test bites. |
 | `tools/shot.py` | Screenshots (the README's are made by it, at 200%). |
 | `tools/backup.py` | The chat, from the session's transcript, as an `.odt` in `docs/` (as Good Idea keeps `Good Idea backup 041026.odt`): the user's messages and Claude's replies only. |
@@ -92,7 +93,7 @@ Read these before writing EEL2 here; each has bitten somewhere.
 | `CLIP` | 1048576 | the clipboard, `clen` |
 | `CAP` | 1572864 | capture |
 | `HIST` | 2097152 | the history ring, 4194304 samples |
-| `FFTA`, `FFTB`, `MIPS`, `PEAKS`, `THUMBS`, `USER`, `TMP`, `HMETA`, `VOX`, `USERUSED` | 6291456.. | small tables |
+| `FFTA`, `FFTB`, `MIPS`, `PEAKS`, `THUMBS`, `USER`, `TMP`, `HMETA`, `VOX`, `USERUSED`, `SUS`, `MQ` | 6291456.. | small tables |
 | `SCR2` | 7340032 | a drag's start (Move, the handles: `snap_begin`/`snap_restore`), Sharpen, Duplicate |
 | `UIMEM` | 7864320 | the window's: `CTL`, `CTLP` (controls, 6 each), `MENUACT` |
 
@@ -127,9 +128,11 @@ before `SCR2`.
 ## The voices
 
 `voice_block` in `@block`: a new mode or length stops the voices (first),
-then the window's Stop and Play (`aud_stop`, `aud_req`), then MIDI - note
-on, note off (held by the sustain pedal), CC 64, CC 120/123 - every event
-passed on with `midisend`. `voice_tick` in `@sample`: each voice's linear
+then the window's Stop and Play (`aud_stop`, `aud_req`), then MIDI, every
+event passed on with `midisend` and the voices' own - note on, note off
+(held by its channel's sustain pedal, `SUS`), CC 64, CC 120/123 (their
+channel's) - kept in `MQ`. `voice_tick` in `@sample`: plays the events due
+at this sample (`midi_due`, 0009), then each voice's linear
 attack and release; a cycle from its mipmap level (chosen at note on by
 `mip_level`), a sample at `2^((note - wroot)/12) * wrate / srate`.
 `voices_on` and `last_voice` tell the window what plays. The track's audio
@@ -177,6 +180,7 @@ AUDIO_DRAWER_SAY=1 python3 tests/test_wave.py    # passing checks too
 | --- | --- |
 | `test_wave.py` | Every edit, brush and length-changing edit by what it promises; the history (names, undo, redo, the ring with full-length sounds, 64 short steps); all 26 library entries (full height, cycle or sample, length, the same every time; the kick's falling pitch, the pluck's A3, the bell's A4); thumbnails; peaks against brute force (a peak in each block); mipmaps (nothing above each level's harmonic, the harmonic kept, no DC, the guard sample, REAPER's permute order); which level a note gets. |
 | `test_voice.py` | Pitch of a cycle at A4, A2, middle C and drawn at 300 samples; no aliasing from a saw at C8; a sample exactly as drawn on its root, twice as fast an octave up, the pluck in tune, a 24 kHz sample in tune; Loop; attack, release, velocity, volume; eight voices, the oldest stolen; the sustain pedal; channels; All Notes Off; MIDI and audio through; Play and Stop; capture (waits, records, stops, recording counts); what a project keeps, @init again, nonsense clamped. |
+| `test_runner.py` | `tools/test.sh` itself, with stand-in suites: one that fails, crashes or is missing makes it fail; `near()` refuses a NaN. |
 | `test_ui.py` | Apple's HIG on every state (colours from the scheme, text 7:1 from the pixels under it, nothing off the window, controls 28 tall, none overlapping, labels fitting) at 100-200% and in small windows; every tool on the canvas; undo keys; the handles; Move; Hand, Zoom, the wheel; Esc; every tool key and group; every shortcut; Esc's order; Tab round every control, the ring, Return, Space, arrows; text size keys; every menu item doing what it says; Insert in Project (cycle, sample, master); capture; the library (every entry, Mine, full, remove); drag and drop (stereo, missing, not audio, too long); the bar over the canvas; Mac and Windows wording. |
 
 **Prove a test bites** (`tools/bite.sh "what" test_x.py "r(path, old,
@@ -245,3 +249,9 @@ written in the house scheme and are turned as they're set, so **every new
 and 127 are theirs. New sliders go after Theme and Fades. `kt_host` set by the
 host (Kalibre) means it does both itself. The code is the same in the whole
 family: change it everywhere or nowhere.
+
+## The sample rate
+
+`srate` is watched in `@block` as well as in `@init`: with `ext_noinit`,
+REAPER's documentation says not to rely on `@init` running when it changes.
+`voice_rate` keeps held notes at their pitch.

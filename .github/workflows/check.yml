@@ -2,7 +2,7 @@ name: Check
 
 on:
   push:
-    branches: [ccr-b3194c5b-duj9aq]
+    branches: [main, ccr-b3194c5b-duj9aq]
   pull_request:
 
 permissions:
