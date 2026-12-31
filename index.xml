@@ -66,6 +66,13 @@
         <source file="ad_voice.jsfx-inc">https://raw.githubusercontent.com/KallumS/Audio-Drawer/39871839634081f1be453d2de0070387df39e7cd/effects/ad_voice.jsfx-inc</source>
         <source file="ad_ui.jsfx-inc">https://raw.githubusercontent.com/KallumS/Audio-Drawer/39871839634081f1be453d2de0070387df39e7cd/effects/ad_ui.jsfx-inc</source>
       </version>
+      <version name="1.3.1" author="kallums" time="2026-12-31T10:18:25Z">
+        <changelog><![CDATA[Fixed: every note now plays at its exact moment; before, notes were pulled to the start of the audio block, so timing was loose at large buffer sizes and a very short note could go missing. Fixed: the sustain pedal, All Notes Off and All Sound Off now act only on their own MIDI channel. Fixed: held notes stay in tune if the sample rate changes.]]></changelog>
+        <source main="main" file="Audio Drawer.jsfx">https://raw.githubusercontent.com/KallumS/Audio-Drawer/29004f464eff26c8ab6e80162005996aa95819e7/effects/Audio%20Drawer.jsfx</source>
+        <source file="ad_wave.jsfx-inc">https://raw.githubusercontent.com/KallumS/Audio-Drawer/29004f464eff26c8ab6e80162005996aa95819e7/effects/ad_wave.jsfx-inc</source>
+        <source file="ad_voice.jsfx-inc">https://raw.githubusercontent.com/KallumS/Audio-Drawer/29004f464eff26c8ab6e80162005996aa95819e7/effects/ad_voice.jsfx-inc</source>
+        <source file="ad_ui.jsfx-inc">https://raw.githubusercontent.com/KallumS/Audio-Drawer/29004f464eff26c8ab6e80162005996aa95819e7/effects/ad_ui.jsfx-inc</source>
+      </version>
     </reapack>
 
   </category>
