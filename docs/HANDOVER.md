@@ -21,6 +21,10 @@ test outside REAPER but has **not been run in REAPER yet** - if I report
 what happens when I load it, start there. The first session's chat is in
 `docs/Audio Drawer backup 021226.odt`.
 
+Kalibre's main has 1.3.1 since 31 December 2026 (its 1.1.17, not released
+yet). The latest chat, from the outside review to there, is in
+`docs/Audio Drawer backup 010127.odt`.
+
 Before you change anything, please:
 
 1. Read `CLAUDE.md` all the way through - especially "EEL2, as REAPER

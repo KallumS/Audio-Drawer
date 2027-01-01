@@ -30,6 +30,7 @@ When in doubt, do what Good Idea does.
 | `tools/shot.py` | Screenshots (the README's are made by it, at 200%). |
 | `tools/backup.py` | The chat, from the session's transcript, as an `.odt` in `docs/` (as Good Idea keeps `Good Idea backup 041026.odt`): the user's messages and Claude's replies only. |
 | `docs/Audio Drawer backup 021226.odt` | The first session's chat. |
+| `docs/Audio Drawer backup 010127.odt` | The chat of 30 December 2026 to 1 January 2027: the outside review, its fixes, 1.3.1 and its copy in Kalibre. |
 | `docs/decisions/` | Why things are the way they are. |
 | `docs/sessions/` | What happened in a session. |
 | `docs/HANDOVER.md` | The prompt to start a fresh session with. |
